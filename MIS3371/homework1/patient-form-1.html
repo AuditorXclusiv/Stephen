@@ -1,0 +1,418 @@
+  <!doctype html>
+<!--
+Program:    Patient-form.html
+Author:     Stephen Scott
+Date Modified: 10/22/2025
+Date updated: 10/24/2025
+Ver: 1.0
+Description:  A patient registration page that collects name,DOB, masked SSN, address, state/zip, email, symptoms, medical history,gender, vaccination and inssurance status. 
+-->
+
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>JavaScript Form Validation using a sample registration form</title>
+<meta name="keywords" content="example, JavaScript Form Validation, Sample registration form" />
+<meta name="description" content="This document is an example of JavaScript Form Validation using a sample registration form. " />
+<link rel='stylesheet' href='js-form-validation.css' type='text/css' />
+<script src="sample-registration-form-validation.js"></script>
+ <!-- Color-enhanced styles  -->
+  <a href="homework2.html" class="brand-home" aria-label="We’R’Docs Medical — Home">
+  <img src="WR.svg" alt="We’R’Docs Medical logo" class="logo" width="64" height="64">
+</a></head>
+
+<body>
+
+<h2>Patient Form</h2>
+
+<form>
+  <label for="fname MI">First name, MI:</label>
+        <input type="text" 
+                id="fname" 
+                name="fname" 
+                maxlength="30"
+                value placeholder="Stephen"=> 
+  
+        <input type="text" 
+        id="Middle Initial" 
+        name="MI" 
+        placeholder="a" 
+        maxlength="1" 
+        pattern="[A-Za-Z]" 
+        title="Enter a single letter"
+        style="text-transform:uppercase; width:2em;"
+        oninput="this.value=this.value.toUpperCase().slice(0,1)"
+  </TR> 
+<br><form>
+   <td><label for="lname"> Last name:</label>
+        <input type="text" 
+                id="lname" 
+                name="lname" 
+                maxlength="30" 
+                value="" 
+                placeholder="Scott">
+  </TR> 
+<br><form>
+    <td><label for="dob">Date of Birth (MM/DD/YYYY):</label>
+        <input type="Text" 
+        id="dob" 
+        name="dob" 
+        Placeholder="MM/DD/YYYY" 
+        inputmode="numeric" 
+        Maxlength="10" 
+        pattern=" ( 0[1-9] | 1[0-2])/\(0[1-9] |3[01])\/\d{4}"
+        title="Use MM/DD/YYYY, e.g., 09/22/2004"
+  </TR> 
+   <!-- Social security portion -->
+  <br><form>
+ <td><label for="ssn">Social security (masked) :</label> 
+        <input type="password" 
+        id="ssn" 
+        name="ssn" 
+        placeholder="123-45-6789" 
+        maxlength="11" 
+        input="numeric"
+ </TR> <!-- Address 1 and 2 :-->
+ <br><form>
+ </td><label for="addr1" >Address Line 1</label>
+            <input type="text" 
+                    size="20" 
+                    minlength="4"
+                    maxlength="30" 
+                    id="addr1" 
+                    name="addr1" 
+                    required
+                    oninvalid="this.setCustomValidity('At least 1 address line Required')"
+                    oninput="this.setCustomValidity('')"
+                    placeholder="1234 Main St (req'd)"
+                    <span id="addr1_text"></td>
+                    </td><label for="addr1" >Address Line 1</label>
+            <input type="text" 
+                    size="20" 
+                    minlength="4"
+                    maxlength="30" 
+                    id="addr2_text" 
+                    name="addr2" 
+                    optional 
+                    oninvalid="this.setCustomValidity('At least 1 address line optional')"
+                    oninput="this.setCustomValidity('')"
+                    placeholder="optional"
+                    <span id="addr2_text"></td>
+
+</TR>
+<!-- Dropbox 50 states + PR : -->
+ <br><form>
+ </td><label for="state">State <span class="req">*</span></label>
+
+    <select id="state" name="state" required autocomplete="address-level1">
+    <option value="" selected disabled>-- Select State --</option>
+    <option value="AL">Alabama (AL)</option>
+    <option value="AK">Alaska (AK)</option>
+    <option value="AZ">Arizona (AZ)</option>
+    <option value="AR">Arkansas (AR)</option>
+    <option value="CA">California (CA)</option>
+    <option value="CO">Colorado (CO)</option>
+    <option value="CT">Connecticut (CT)</option>
+    <option value="DE">Delaware (DE)</option>
+    <option value="FL">Florida (FL)</option>
+    <option value="GA">Georgia (GA)</option>
+    <option value="HI">Hawaii (HI)</option>
+    <option value="ID">Idaho (ID)</option>
+    <option value="IL">Illinois (IL)</option>
+    <option value="IN">Indiana (IN)</option>
+    <option value="IA">Iowa (IA)</option>
+    <option value="KS">Kansas (KS)</option>
+    <option value="KY">Kentucky (KY)</option>
+    <option value="LA">Louisiana (LA)</option>
+    <option value="ME">Maine (ME)</option>
+    <option value="MD">Maryland (MD)</option>
+    <option value="MA">Massachusetts (MA)</option>
+    <option value="MI">Michigan (MI)</option>
+    <option value="MN">Minnesota (MN)</option>
+    <option value="MS">Mississippi (MS)</option>
+    <option value="MO">Missouri (MO)</option>
+    <option value="MT">Montana (MT)</option>
+    <option value="NE">Nebraska (NE)</option>
+    <option value="NV">Nevada (NV)</option>
+    <option value="NH">New Hampshire (NH)</option>
+    <option value="NJ">New Jersey (NJ)</option>
+    <option value="NM">New Mexico (NM)</option>
+    <option value="NY">New York (NY)</option>
+    <option value="NC">North Carolina (NC)</option>
+    <option value="ND">North Dakota (ND)</option>
+    <option value="OH">Ohio (OH)</option>
+    <option value="OK">Oklahoma (OK)</option>
+    <option value="OR">Oregon (OR)</option>
+    <option value="PA">Pennsylvania (PA)</option>
+    <option value="RI">Rhode Island (RI)</option>
+    <option value="SC">South Carolina (SC)</option>
+    <option value="SD">South Dakota (SD)</option>
+    <option value="TN">Tennessee (TN)</option>
+    <option value="TX">Texas (TX)</option>
+    <option value="UT">Utah (UT)</option>
+    <option value="VT">Vermont (VT)</option>
+    <option value="VA">Virginia (VA)</option>
+    <option value="WA">Washington (WA)</option>
+    <option value="WV">West Virginia (WV)</option>
+    <option value="WI">Wisconsin (WI)</option>
+    <option value="WY">Wyoming (WY)</option>
+    <option value="DC">District of Columbia (DC)</option>
+    <option value="PR">Puerto Rico (PR)</option>
+</select>
+<td><label for="zip">Zip Code <span class="req">*</span></label></td>
+    <input
+      type="text"             
+      id="zip"
+      name="zip"
+      placeholder="77496"
+      inputmode="numeric"
+      maxlength="10"
+      pattern="\d{5,10}"      
+      title="Enter 5 to 10 digits"
+      oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)"
+      required
+  </td>
+</tr>
+
+<label for="city">City</label>
+<input
+  type="text"
+  id="city"
+  name="city"
+  maxlength="30"
+  placeholder="Sugar Land"
+  pattern="[A-Za-z .'\-]{1,30}"
+  title="Up to 30 characters; letters, spaces, period, apostrophe, hyphen"
+/>
+
+<br><form>
+  <td><label for="email">Email Address <span class="req">*</span></label></td>
+  <td colspan="5">
+    <input
+      type="email"
+      id="email"
+      name="email"
+      placeholder="name@domain.tld"
+      inputmode="email"
+      autocomplete="email"
+      required
+      pattern="^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$"
+      title="Use the format name@domain.tld"
+    >
+  </td>
+</tr><label for="phone">Phone</label>
+<input
+  type="tel"
+  id="phone"
+  name="phone"
+  inputmode="tel"
+  placeholder="(555) 123-4567"
+  pattern="^\(\d{3}\)\s?\d{3}-\d{4}$"
+  title="Format: (555) 123-4567"
+  oninput="formatPhone(this)"
+/>
+
+<!-- Textarea: at least 3 lines by 50 columns -->
+<tr>
+  <BR><td><label for="symptoms">Describe your current symptoms</label></td>
+  <td colspan="5">
+    <BR>
+    <textarea id="symptoms" name="symptoms" rows="3" cols="50"
+     placeholder="Enter details (3+ lines)"></textarea>
+  </td>
+</tr>
+
+<!-- Checkboxes: section with 5+ choices -->
+<tr>
+  <BR><td>Check all that apply</td>
+  <td colspan="5" class="checks-radios">
+    <label><input type="checkbox" name="hx" value="chickenpox"> Chicken Pox</label>
+    <label><input type="checkbox" name="hx" value="measles"> Measles</label>
+    <label><input type="checkbox" name="hx" value="covid19"> COVID-19</label>
+    <label><input type="checkbox" name="hx" value="smallpox"> Small Pox</label>
+    <label><input type="checkbox" name="hx" value="tetanus"> Tetanus</label>
+  </td>
+</tr>
+
+<!-- Radio Buttons: 3 sets -->
+<tr>
+  <td>Gender</td>
+  <td colspan="5" class="checks-radios">
+    <label><input type="radio" name="gender" value="male"> Male</label>
+    <label><input type="radio" name="gender" value="female"> Female</label>
+    <label><input type="radio" name="gender" value="other"> Other</label>
+  </td>
+</tr>
+<!-- Vaccinated check boxs: various options -->
+<tr>
+  <BR><td>Have you been vaccinated?</td>
+  <td colspan="5" class="checks-radios">
+    <label><input type="radio" name="vaccinated" value="yes"> Yes</label>
+    <label><input type="radio" name="vaccinated" value="no"> No</label>
+  </td>
+</tr>
+<!-- Insurance: yes or no -->
+<tr>
+  <BR><td>Do you have insurance?</td>
+  <td colspan="5" class="checks-radios">
+    <label><input type="radio" name="insurance" value="yes"> Yes</label>
+    <label><input type="radio" name="insurance" value="no"> No</label>
+  </td>
+</tr>
+
+<!-- Slide bar: 1 to 10 with live output -->
+<tr>
+  <td>Health (1–10)</td>
+  <td colspan="5">
+    <input type="range" id="healthScale" name="healthScale" min="1" max="10" value="5"
+           oninput="document.getElementById('healthOut').textContent=this.value">
+    <strong><span id="healthOut">5</span>/10</strong>
+  </td>
+</tr>
+
+<!-- User ID (separate from email), max 20 chars -->
+<tr>
+  <td><label for="userId">Desired User ID <span class="req">*</span></label></td>
+  <td colspan="5">
+    <input type="text" id="userId" name="userId" maxlength="20" required placeholder="jdoe24">
+  </td>
+</tr>
+
+<!-- Two password boxes (masked) -->
+<tr>
+  <td><label for="password">Password <span class="req">*</span></label></td>
+  <td>
+    <input type="password" id="password" name="password" required placeholder="Enter password">
+  </td>
+  <td><label for="confirm">Re-enter Password <span class="req">*</span></label></td>
+  <td colspan="3">
+    <input type="password" id="confirm" name="confirm" required placeholder="Re-enter password">
+  </td>
+</tr>
+
+<!-- Buttons: Reset & Submit -->
+<tr>
+                                      <BR><BR><td></td>
+  <td colspan="5" class="actions-row">
+    <button type="reset" class="btn ghost">CLEAR AND START OVER</button>
+    <button type="submit" class="btn primary">Submit</button>
+  </td>
+</tr>
+
+
+</body>
+
+<!-- ===================== BOTTOM (Footer <div>) ===================== -->
+<div id="bottom">
+  <div class="footer">
+    <div class="footer-col">
+      <strong>We'R'Docs Medical</strong><br>
+      PO BOX 18881<br>
+      Sugar Land, TX 77496<br>
+      <!-- optional little image in footer -->
+      <!-- <img src="footer-icon.png" alt="Clinic stamp" class="footer-img"> -->
+    </div>
+
+    <div class="footer-col center">
+      <!-- Clickable element (button). For now, send to thankyou page. -->
+      <button class="btn primary" onclick="location.href='thankyou.html'">CONTACT US</button>
+    </div>
+
+    <div class="footer-col right">
+      <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a> •
+      <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+    </div>
+  </div>
+</div>
+
+<!-- Footer styles (move to your CSS file if you have one) -->
+<style>
+  #bottom{ width:100%; }
+  .footer{
+    max-width:1100px; margin:24px auto; padding:16px;
+    background:#fff; border:1px solid #e5e7eb; border-radius:16px;
+    box-shadow:0 6px 20px rgba(0,0,0,.06);
+    display:grid; grid-template-columns: 1fr auto 1fr; gap:12px; align-items:center;
+    color:#6b7280; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  }
+  .footer-col.right{ text-align:right; }
+  .footer a{ color:#2563eb; text-decoration:none; }
+  .footer a:hover{ text-decoration:underline; }
+  .footer-img{ height:24px; vertical-align:middle; margin-top:6px; }
+
+  /* Simple button styles (reuse if you already have .btn in your CSS) */
+  .btn{ border:0; border-radius:999px; padding:10px 16px; font-weight:600; cursor:pointer; }
+  .btn.primary{ background:#2563eb; color:#fff; }
+</style>
+<!-- ===== THEME (Well-defined brand look) ===== -->
+<style>
+  :root{
+    --brand:#2563eb; --brand-ink:#0b3aa6;
+    --ink:#111827; --muted:#6b7280;
+    --bg1:#eff6ff; --bg2:#ffffff; --panel:#ffffff; --line:#e5e7eb;
+  }
+  /* Base */
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,var(--bg1),var(--bg2) 40%);
+  }
+  a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+
+  /* Layout helpers */
+  .container{max-width:1100px;margin:24px auto;padding:0 16px}
+  .panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px;
+    box-shadow:0 6px 20px rgba(0,0,0,.06);
+  }
+
+  /* Banner / Header */
+  .banner img{width:100%; max-height:200px; object-fit:cover; border-radius:12px}
+  .brandbar{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:12px}
+  .brand-left{display:flex; align-items:center; gap:12px}
+  .logo{width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid var(--line)}
+  .title{margin:0; font-weight:800; letter-spacing:.2px; color:var(--brand-ink); font-size:clamp(1.25rem,2.5vw,1.75rem)}
+  .subtitle{margin:2px 0 0 0; color:var(--muted)}
+
+  /* Buttons */
+  .btn{border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.ghost{background:#e2e8f0;color:#111827}
+
+  /* Forms */
+  .req{color:#dc2626}
+  .form-table{width:100%;border-collapse:collapse;margin-top:12px}
+  .form-table td{padding:8px;vertical-align:middle}
+  .form-table label{font-weight:600}
+  .form-table input[type=text],
+  .form-table input[type=email],
+  .form-table input[type=password],
+  .form-table select,
+  .form-table textarea{
+    width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;background:#f8fafc;font-size:1rem
+  }
+  .tight{width:70px;white-space:nowrap}
+  .actions{display:flex;gap:12px;justify-content:flex-end}
+
+  /* Footer */
+  .footer{
+    display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center;
+    color:var(--muted)
+  }
+  .footer .right{text-align:right}
+</style>
+
+<!-- Dynamic date -->
+<script>
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const el=document.getElementById('dynamicDate');
+    if(el) el.textContent=new Date().toLocaleString();
+  });
+</script>
+
+
+
+
+
+
+

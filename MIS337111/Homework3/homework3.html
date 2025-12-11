@@ -1,0 +1,286 @@
+   <!--
+Program:    patient-form.html
+Author:     Stephen Scott
+Date Modified: 10/22/2025
+Date Updated: 10/24/2025
+Ver: 3.0
+Description: Patient registration form with validations, review section, and external CSS/JS.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Patient Registration — Homework 2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preload" href="WR.svg" as="image">
+  <link rel="stylesheet" href="new-file.css">
+</head>
+<body>
+
+  <!-- Brand bar moved out of <head> -->
+  <header class="brandbar container">
+    <a href="homework3.html" class="brand-home" aria-label="We’R’Docs Medical — Home">
+      <img src="WR.svg" alt="We’R’Docs Medical logo" class="logo" width="64" height="64">
+    </a>
+    <div class="brand-left">
+      <h1 class="title">We’R’Docs Medical</h1>
+      <p class="subtitle">Patient Registration • <span id="dynamicDate"></span></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Patient Form</h2>
+
+    <form id="patientForm" class="panel" novalidate>
+      <table>
+        <!-- Block 1: Names & DOB & SSN -->
+        <tr>
+          <td><label for="fname">First name <span class="hint">(1–30 chars; letters, ' and -)</span></label></td>
+          <td class="twocol">
+            <input id="fname" name="fname" maxlength="30" required
+                   pattern="^[A-Za-z][A-Za-z'\- ]{0,29}$"
+                   title="Letters, apostrophes, hyphens and spaces; 1–30 chars"
+                   placeholder="Stephen" />
+            <div>
+              <label for="mi"> Middle Initial</label>
+              <input id="mi" name="mi" maxlength="1"
+                     pattern="^[A-Za-z]?$"
+                     title="Single letter or leave blank"
+                     placeholder="A"
+                     oninput="this.value=this.value.toUpperCase().slice(0,1)" />
+            </div>
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="lname">Last name <span class="hint">(1–30; letters, ', -, digits 2–5 like '3rd')</span></label></td>
+          <td>
+            <input id="lname" name="lname" maxlength="30" required
+                   pattern="^(?=.{1,30}$)[A-Za-z'\-0-9 ]+$"
+                   title="1–30 chars; letters, apostrophes, hyphens, optional digits (e.g., 3rd)"
+                   placeholder="Scott" />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="dob">Date of Birth (MM/DD/YYYY)</label></td>
+          <td class="inline">
+            <input id="dob" name="dob" inputmode="numeric" maxlength="10" required
+                   pattern="^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$"
+                   title="Use MM/DD/YYYY, e.g., 09/22/2004"
+                   placeholder="09/22/2004" />
+            <span class="hint" id="dobHint"></span>
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="ssn">ID Number (password style)</label></td>
+          <td>
+            <input id="ssn" name="ssn" type="password" maxlength="11"
+                   pattern="^\d{3}\-?\d{2}\-?\d{4}$"
+                   title="Enter 9 digits, hyphens optional"
+                   placeholder="123-45-6789" />
+          </td>
+        </tr>
+
+        <!-- Block 3: Address -->
+        <tr>
+          <td><label for="addr1">Address Line 1</label></td>
+          <td>
+            <input id="addr1" name="addr1" minlength="2" maxlength="30" required
+                   title="2–30 characters"
+                   placeholder="1234 Main St" />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="addr2">Address Line 2 <span class="hint">(optional)</span></label></td>
+          <td>
+            <input id="addr2" name="addr2" minlength="2" maxlength="30"
+                   title="2–30 characters"
+                   placeholder="Apt 4B" />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="city">City</label></td>
+          <td>
+            <input id="city" name="city" maxlength="30" required
+                   pattern="^[A-Za-z .'\-]{2,30}$"
+                   title="2–30 chars; letters, spaces, . ' -"
+                   placeholder="Sugar Land" />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="state">State</label></td>
+          <td class="twocol">
+            <select id="state" name="state" required title="Choose a state">
+              <option value="" selected disabled>-- Select State --</option>
+              <option>AL</option><option>AK</option><option>AZ</option><option>AR</option>
+              <option>CA</option><option>CO</option><option>CT</option><option>DE</option>
+              <option>FL</option><option>GA</option><option>HI</option><option>ID</option>
+              <option>IL</option><option>IN</option><option>IA</option><option>KS</option>
+              <option>KY</option><option>LA</option><option>ME</option><option>MD</option>
+              <option>MA</option><option>MI</option><option>MN</option><option>MS</option>
+              <option>MO</option><option>MT</option><option>NE</option><option>NV</option>
+              <option>NH</option><option>NJ</option><option>NM</option><option>NY</option>
+              <option>NC</option><option>ND</option><option>OH</option><option>OK</option>
+              <option>OR</option><option>PA</option><option>RI</option><option>SC</option>
+              <option>SD</option><option>TN</option><option>TX</option><option>UT</option>
+              <option>VT</option><option>VA</option><option>WA</option><option>WV</option>
+              <option>WI</option><option>WY</option><option>DC</option><option>PR</option>
+            </select>
+
+            <div>
+              <label for="zip">Zip</label>
+              <input id="zip" name="zip" inputmode="numeric" maxlength="10" required
+                     pattern="^\d{5}(\-\d{4})?$"
+                     title="5 digits or ZIP+4 (e.g., 77002 or 77002-1234)"
+                     placeholder="77002" />
+            </div>
+          </td>
+        </tr>
+
+        <!-- Block 2: Contact -->
+        <tr>
+          <td><label for="email">Email</label></td>
+          <td>
+            <input id="email" name="email" type="email" required
+                   pattern="^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$"
+                   title="name@domain.tld"
+                   placeholder="name@domain.tld" />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="phone">Phone</label></td>
+          <td>
+            <input id="phone" name="phone" inputmode="tel" required
+                   pattern="^\(\d{3}\)\s?\d{3}\-\d{4}$"
+                   title="(555) 123-4567"
+                   placeholder="(555) 123-4567" />
+          </td>
+        </tr>
+
+        <!-- Block 4: Choices -->
+        <tr>
+          <td><label>Medical History (check all)</label></td>
+          <td class="inline">
+            <label><input type="checkbox" name="hx" value="Chicken Pox">Chicken Pox</label>
+            <label><input type="checkbox" name="hx" value="Measles">Measles</label>
+            <label><input type="checkbox" name="hx" value="COVID-19">COVID-19</label>
+            <label><input type="checkbox" name="hx" value="Smallpox">Smallpox</label>
+            <label><input type="checkbox" name="hx" value="Tetanus">Tetanus</label>
+          </td>
+        </tr>
+
+        <tr>
+          <td><label>Gender</label></td>
+          <td class="inline">
+            <label><input type="radio" name="gender" value="Male" required>Male</label>
+            <label><input type="radio" name="gender" value="Female">Female</label>
+            <label><input type="radio" name="gender" value="Other">Other</label>
+          </td>
+        </tr>
+
+        <tr>
+          <td><label>Vaccinated?</label></td>
+          <td class="inline">
+            <label><input type="radio" name="vaccinated" value="Yes" required>Yes</label>
+            <label><input type="radio" name="vaccinated" value="No">No</label>
+          </td>
+        </tr>
+
+        <tr>
+          <td><label>Have insurance?</label></td>
+          <td class="inline">
+            <label><input type="radio" name="insurance" value="Yes" required>Yes</label>
+            <label><input type="radio" name="insurance" value="No">No</label>
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="salary">Desired Salary</label></td>
+          <td class="inline">
+            <input type="range" id="salary" name="salary" min="20000" max="200000" step="1000" value="60000" />
+            <strong>$<span id="salaryOut">60,000</span>/year</strong>
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="symptoms">Describe your current symptoms</label></td>
+          <td>
+            <textarea id="symptoms" name="symptoms" rows="4" cols="50"
+              pattern='^[^"]*$'
+              title='Avoid double quotes (") to protect our systems'
+              placeholder="Optional notes. Avoid using double quotes."></textarea>
+          </td>
+        </tr>
+
+        <!-- Account -->
+        <tr>
+          <td><label for="userId">Desired User ID</label></td>
+          <td>
+            <input id="userId" name="userId" maxlength="30" required
+                   pattern="^[A-Za-z][A-Za-z0-9_-]{4,29}$"
+                   title="5–30 chars; start with a letter; letters, numbers, _ or -; no spaces"
+                   placeholder="jdoe24" />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="password">Password</label></td>
+          <td class="twocol">
+            <input id="password" name="password" type="password" required
+                   minlength="8" maxlength="30"
+                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#%^&*()\-_=+\\\/><\.,`~]).{8,30}$"
+                   title="8–30 chars: at least 1 upper, 1 lower, 1 digit, 1 special (no quotes)" />
+            <div>
+              <label for="confirm">Confirm Password</label>
+              <input id="confirm" name="confirm" type="password" required />
+            </div>
+          </td>
+        </tr>
+
+        <!-- Buttons -->
+        <tr>
+          <td></td>
+          <td class="actions">
+            <button type="button" class="btn" id="reviewBtn">Review</button>
+            <button type="reset" class="btn ghost">Start Over</button>
+            <button type="submit" class="btn primary">Submit</button>
+          </td>
+        </tr>
+      </table>
+    </form>
+
+    <!-- Review Panel -->
+    <div id="review" class="panel mono" hidden></div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="bottom">
+    <div class="footer container">
+      <div class="footer-col">
+        <strong>We'R'Docs Medical</strong><br>
+        PO BOX 18881<br>
+        Sugar Land, TX 77496
+      </div>
+
+      <div class="footer-col center">
+        <button class="btn primary" onclick="location.href='thankyou.html'">CONTACT US</button>
+      </div>
+
+      <div class="footer-col right">
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a> •
+        <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

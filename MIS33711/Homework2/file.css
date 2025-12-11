@@ -1,0 +1,270 @@
+/* ================================
+   Homework 2 — Patient Form Styles
+   ================================ */
+
+/* --- Base / Theme --- */
+:root{
+  --brand:#2563eb;
+  --ink:#111827;
+  --muted:#6b7280;
+  --line:#e5e7eb;
+  --bg:#f8fafc;
+}
+ <!-- Color-enhanced styles  -->
+  <a href="homework2.html" class="brand-home" aria-label="We’R’Docs Medical — Home">
+  <img src="WR.svg" alt="We’R’Docs Medical logo" class="logo" width="64" height="64">
+</a></head>
+
+html,body{ height:100%; }
+body{
+  margin:24px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#eff6ff,#ffffff 40%);
+}
+
+h1,h2{ margin:0 0 12px; font-weight:800; letter-spacing:.2px; }
+h1{ text-align:center; font-family:"Source Sans Pro",sans-serif; font-weight:600; }
+
+/* --- Panels / Cards --- */
+.panel{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  background:#fff;
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+}
+
+/* --- Form Table Layout (keeps requirements to use <table>) --- */
+table{ width:100%; border-collapse:separate; border-spacing:0 10px; }
+td{ vertical-align:top; }
+label{ font-weight:600; display:inline-block; margin-bottom:6px; }
+.hint{ color:var(--muted); font-size:.85rem; margin-left:6px; }
+
+/* --- Inputs --- */
+input, select, textarea{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  background:var(--bg);
+  font-size:1rem;
+}
+input[type="checkbox"], input[type="radio"]{
+  width:auto; margin-right:6px;
+}
+
+/* --- Buttons --- */
+.btn{
+  border:0; border-radius:999px; padding:10px 16px;
+  font-weight:700; cursor:pointer; margin-right:8px;
+}
+.btn.primary{ background:var(--brand); color:#fff; }
+.btn.ghost{ background:#e2e8f0; color:#111827; }
+
+/* --- Review Panel --- */
+#review{ display:none; margin-top:18px; }
+.mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.badge{
+  display:inline-block; border-radius:999px; padding:2px 8px; font-size:.8rem;
+}
+.pass{ background:#e8f5e9; color:#166534; }
+.fail{ background:#fee2e2; color:#991b1b; }
+
+/* --- Utility Table (if you show review rows as a table) --- */
+.table{ width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.table th,.table td{ padding:.6rem .8rem; border-bottom:1px solid var(--line); }
+.table tr:last-child td{ border-bottom:0; }
+
+/* --- Brand Bar / Optional Logo (kept from your file, cleaned) --- */
+.logo{
+  width:64px; height:64px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--brand); color:#fff; font-weight:800; border:2px solid var(--line);
+}
+.brandbar{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin:16px auto; max-width:1100px; }
+.brand-left{ display:flex; align-items:center; gap:12px; }
+
+/* --- Actions Row (for form buttons) --- */
+.actions{ display:flex; gap:10px; justify-content:flex-end; }
+
+/* --- Small screens --- */
+@media (max-width: 640px){
+  body{ margin:12px; }
+  .brandbar{ flex-direction:column; gap:10px; }
+}
+/* ===== THEME ===== */
+:root{
+  --brand: #2563eb;          /* Indigo 600 */
+  --brand-700: #1e40af;      /* Indigo 800 */
+  --brand-500: #3b82f6;      /* Blue 500 (hover) */
+  --ink: #0f172a;            /* Slate 900 */
+  --muted: #64748b;          /* Slate 500 */
+  --line: #e5e7eb;           /* Gray 200 */
+  --panel: #ffffff;
+  --bg1: #eff6ff;            /* Blue-50 */
+  --bg2: #ffffff;
+  --success-bg: #e8f5e9;
+  --success-ink: #166534;
+  --fail-bg: #fee2e2;
+  --fail-ink: #991b1b;
+  --focus-ring: rgba(37, 99, 235, 0.35);
+  --shadow: 0 12px 30px rgba(37, 99, 235, 0.08);
+  --shadow-strong: 0 18px 40px rgba(37, 99, 235, 0.12);
+}
+
+/* ===== BASE ===== */
+html, body { height: 100%; }
+body{
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  margin: 0;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg1), var(--bg2) 55%);
+  padding: 24px;
+}
+h2{margin:0 0 16px; color: var(--brand-700); letter-spacing:.2px}
+
+/* ===== CONTAINERS ===== */
+.panel{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  background:
+    linear-gradient(180deg, rgba(37,99,235,0.03), rgba(37,99,235,0.00) 45%),
+    var(--panel);
+  box-shadow: var(--shadow);
+}
+
+/* subtly different look for the review panel */
+#review{
+  margin-top:18px;
+  display:none;
+  background:
+    linear-gradient(180deg, rgba(16,185,129,0.06), rgba(16,185,129,0.00) 50%),
+    #ffffff;
+  border-color: #d1fae5;
+  box-shadow: var(--shadow-strong);
+}
+
+/* ===== TABLE LAYOUT ===== */
+table{width:100%;border-collapse:separate;border-spacing:0 10px}
+td{vertical-align:top}
+
+/* ===== FORM FIELDS ===== */
+label{font-weight:700;display:inline-block;margin-bottom:6px;color:#0b1324}
+.hint{color:var(--muted);font-size:.9rem;margin-left:6px}
+
+input, select, textarea{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #cbd5e1;
+  border-radius:12px;
+  background:#f8fafc;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+  outline: none;
+}
+input:hover, select:hover, textarea:hover{
+  background:#f1f5f9;
+}
+input:focus, select:focus, textarea:focus{
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+  background:#ffffff;
+}
+
+/* Radios/checkboxes inherit the brand color */
+input[type="checkbox"], input[type="radio"]{
+  width:auto; margin-right:8px; accent-color: var(--brand);
+}
+
+/* Inline helpers */
+.row{display:grid;grid-template-columns:1fr 2fr;gap:16px;align-items:center}
+.inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ===== RANGE (slider) ===== */
+input[type="range"]{
+  -webkit-appearance:none; appearance:none;
+  height: 6px; border-radius:999px; background:#dbeafe;
+  outline:none;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:20px; height:20px; border-radius:50%;
+  background: var(--brand);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(2,6,23,.2);
+  cursor:pointer;
+  transition: transform .1s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover{ transform: scale(1.05); }
+input[type="range"]::-moz-range-thumb{
+  width:20px; height:20px; border-radius:50%;
+  background: var(--brand);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(2,6,23,.2);
+  cursor:pointer;
+}
+
+/* ===== BUTTONS ===== */
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.btn{
+  border:0; border-radius:999px; padding:10px 16px; font-weight:800; cursor:pointer;
+  transition: transform .06s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.btn:active{ transform: translateY(1px) scale(.99); }
+
+.btn.primary{
+  background: linear-gradient(180deg, var(--brand-500), var(--brand) 60%);
+  color:#fff;
+  box-shadow: 0 6px 18px rgba(37,99,235,.22);
+}
+.btn.primary:hover{
+  background: linear-gradient(180deg, var(--brand), var(--brand-700));
+  box-shadow: 0 8px 22px rgba(37,99,235,.28);
+}
+
+.btn.ghost{
+  background:#e2e8f0; color:#0f172a;
+}
+.btn.ghost:hover{
+  background:#cbd5e1;
+}
+
+.btn:not(.primary):not(.ghost){
+  background:#eef2ff; color: var(--brand-700);
+  box-shadow: 0 6px 14px rgba(37,99,235,.10);
+}
+.btn:not(.primary):not(.ghost):hover{
+  background:#e0e7ff;
+  box-shadow: 0 8px 18px rgba(37,99,235,.14);
+}
+
+/* ===== BADGES (used in review) ===== */
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700}
+.pass{background:var(--success-bg);color:var(--success-ink);border:1px solid #bbf7d0}
+.fail{background:var(--fail-bg);color:var(--fail-ink);border:1px solid #fecaca}
+
+/* ===== MONO TEXT (review details) ===== */
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+
+/* ===== TABLE (optional utility if you render review rows) ===== */
+.table{ width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff }
+.table th{ background:#f1f5f9; color:#0f172a; text-align:left; }
+.table th,.table td{ padding:.7rem .9rem; border-bottom:1px solid var(--line) }
+.table tr:last-child td{ border-bottom:0 }
+
+/* ===== FOOTER ===== */
+#bottom{ width:100%; }
+.footer{
+  max-width:1100px; margin:24px auto; padding:16px;
+  background:#fff; border:1px solid #e5e7eb; border-radius:16px;
+  box-shadow:0 6px 20px rgba(0,0,0,.06);
+  display:grid; grid-template-columns: 1fr auto 1fr; gap:12px; align-items:center;
+  color:#6b7280; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+.footer-col.right{ text-align:right; }
+.footer a{ color:#2563eb; text-decoration:none; }
+.footer a:hover{ text-decoration:underline; }
+.footer-img{ height:24px; vertical-align:middle; margin-top:6px; }

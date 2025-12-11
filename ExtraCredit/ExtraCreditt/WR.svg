@@ -1,0 +1,17 @@
+<!-- images/logo-wrdocs.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"></stop>
+      <stop offset="1" stop-color="#2563eb"></stop>
+    </linearGradient>
+  </defs>
+  <rect rx="56" ry="56" width="256" height="256" fill="url(#g)"></rect>
+  <!-- Stethoscope + WR monogram -->
+  <circle cx="84" cy="88" r="36" fill="#ffffff" opacity="0.18"></circle>
+  <path d="M70 72a14 14 0 0 1 28 0v30a26 26 0 0 1-52 0V92" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"></path>
+  <circle cx="176" cy="168" r="18" fill="#fff"></circle>
+  <path d="M98 128c8 26 28 40 54 44" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"></path>
+  <!-- WR text -->
+  <text x="118" y="104" font-family="Inter,Segoe UI,Arial,sans-serif" font-weight="800" font-size="46" fill="#ffffff">WR</text>
+</svg>
